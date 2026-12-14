@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WNPHW327');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
+  <!-- End Google Tag Manager -->
+  <script>
+    // Booking-link clicks (book.jeffcheung.ai is a separate domain, so record the outbound click here)
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href*="book.jeffcheung.ai"]');
+      if (a) { var t = (a.textContent || '').trim().slice(0, 60); dataLayer.push({event: 'book_call_click', link_text: t}); gtag('event', 'book_call_click', {link_text: t, transport_type: 'beacon'}); }
+    });
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Operations for Lean Teams | Jeff Cheung</title>
+  <meta name="description" content="I build the secure data connectors and AI tooling that lean teams need, without hiring a full-time developer.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root, [data-theme="dark"] {
+      --bg-deep: #0e1011; --bg-panel: #141617; --bg-surface: #1a1c1e; --bg-elevated: #202224;
+      --text-primary: #ececed; --text-secondary: #a8a9ae; --text-muted: #6b6c72;
+      --accent: #2dd4bf; --accent-glow: rgba(45,212,191,0.10); --accent-glow-strong: rgba(45,212,191,0.20);
+      --green: #10b981; --green-dim: rgba(16,185,129,0.10);
+      --border: rgba(255,255,255,0.08); --nav-bg: rgba(14,16,17,0.88);
+      --card-hover-border: rgba(45,212,191,0.25);
+    }
+    [data-theme="light"] {
+      --bg-deep: #F3F4F2; --bg-panel: #ffffff; --bg-surface: #eaeae8; --bg-elevated: #e0e0de;
+      --text-primary: #14171A; --text-secondary: #3a3e42; --text-muted: #6b7178;
+      --accent: #1F6E66; --accent-glow: rgba(31,110,102,0.08); --accent-glow-strong: rgba(31,110,102,0.15);
+      --green: #059669; --green-dim: rgba(5,150,105,0.08);
+      --border: rgba(0,0,0,0.08); --nav-bg: rgba(243,244,242,0.88);
+      --card-hover-border: rgba(31,110,102,0.3);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--text-primary); background: var(--bg-deep); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    .glow-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .glow-orb { position: absolute; border-radius: 50%; opacity: 0.3; }
+    .glow-orb.a { width: 600px; height: 600px; top: -180px; left: -100px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); }
+    .glow-orb.b { width: 500px; height: 500px; bottom: 20%; right: -120px; background: radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 70%); }
+    .page { position: relative; z-index: 1; }
+    .section { padding: 100px 24px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    h1, h2, h3, .stat-num, .problem-stat, .sh-tag { font-family: 'IBM Plex Mono', monospace; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: background 0.3s; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; max-width: 1120px; margin: 0 auto; }
+    .nav-wordmark { display: flex; align-items: center; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 1.05rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .nav-wordmark .ai { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: 0.875rem; font-weight: 400; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta { font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; font-weight: 600; color: #000; background: var(--accent); padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: all 0.2s; }
+    .nav-cta:hover { box-shadow: 0 0 20px var(--accent-glow-strong); }
+    [data-theme="light"] .nav-cta { color: #fff; background: #1F6E66; }
+    [data-theme="light"] .nav-cta:hover { background: #185c55; }
+
+    .theme-toggle { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: color 0.2s, border-color 0.2s; }
+    .theme-toggle:hover { color: var(--text-primary); border-color: var(--accent); }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-toggle .icon-sun { display: none; } .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; } [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    .hero { padding: 140px 24px 80px; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; font-weight: 500; color: var(--green); background: var(--green-dim); border: 1px solid rgba(16,185,129,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 32px; }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .jc-wordmark { display: flex; justify-content: center; align-items: baseline; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -1px; margin-bottom: 28px; }
+    .jc-wordmark__type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; color: var(--text-primary); animation: jc-type-reveal 1.4s steps(13) 0.3s both; }
+    .jc-wordmark__ai { color: var(--accent); }
+    .jc-wordmark__cursor { display: inline-block; width: 13px; height: 0.8em; background: var(--accent); margin-left: 6px; transform: translateY(0.06em); animation: jc-cursor-blink 0.9s step-end infinite; }
+    @keyframes jc-type-reveal { from { width: 0; } to { width: 13ch; } }
+    @keyframes jc-cursor-blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .jc-wordmark__type { animation: none; width: 13ch; } .jc-wordmark__cursor { animation: none; opacity: 1; } }
+
+    .hero-subtitle { font-size: clamp(1.05rem, 2.2vw, 1.2rem); color: var(--text-secondary); max-width: 620px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; font-weight: 600; color: #000; background: var(--accent); padding: 16px 36px; border-radius: 10px; text-decoration: none; transition: all 0.25s; box-shadow: 0 0 30px var(--accent-glow); }
+    .hero-cta:hover { box-shadow: 0 0 50px var(--accent-glow-strong); transform: translateY(-1px); }
+    [data-theme="light"] .hero-cta { color: #fff; background: #1F6E66; }
+    [data-theme="light"] .hero-cta:hover { background: #185c55; }
+    .hero-cta svg { width: 18px; height: 18px; }
+    .hero-sub { margin-top: 16px; font-size: 0.8125rem; color: var(--text-muted); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; max-width: 720px; margin: 0 auto; }
+    .stat { background: var(--bg-panel); padding: 32px 24px; text-align: center; transition: background 0.3s; }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.8125rem; color: var(--text-muted); margin-top: 4px; }
+
+    .sh { text-align: center; margin-bottom: 56px; }
+    .sh-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
+    .sh h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+    .sh p { color: var(--text-secondary); margin-top: 12px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    .problems { background: var(--bg-panel); transition: background 0.3s; }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .problem-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; transition: border-color 0.25s, box-shadow 0.25s, background 0.3s; }
+    .problem-card:hover { border-color: var(--card-hover-border); box-shadow: 0 0 30px var(--accent-glow); }
+    .problem-stat { font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .problem-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .problem-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .service-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 36px 28px; transition: border-color 0.25s, box-shadow 0.25s, background 0.3s; }
+    .service-card:hover { border-color: var(--card-hover-border); box-shadow: 0 0 30px var(--accent-glow); }
+    .service-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-glow); border: 1px solid var(--card-hover-border); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent); }
+    .service-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+    .service-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+
+    .process { background: var(--bg-panel); transition: background 0.3s; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
+    .step { text-align: center; }
+    .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--card-hover-border); color: var(--accent); font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; max-width: 280px; margin: 0 auto; }
+
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .result-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; transition: background 0.3s; }
+    .result-card .result-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); margin-bottom: 12px; }
+    .result-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .result-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+    .result-metric { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-secondary); }
+    .result-metric strong { color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+
+    .about { background: var(--bg-panel); transition: background 0.3s; }
+    .about-inner { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; max-width: 800px; margin: 0 auto; }
+    .about-photo { width: 240px; height: 280px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border); overflow: hidden; transition: background 0.3s; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .about-text p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 16px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .about-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; font-weight: 500; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--border); padding: 6px 14px; border-radius: 100px; }
+
+    .cta-section { text-align: center; padding: 100px 24px; background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-panel) 100%); transition: background 0.3s; }
+    .cta-section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .cta-section p { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-section .hero-cta { margin-bottom: 12px; }
+    .cta-section .hero-sub { font-size: 0.8125rem; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.8125rem; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg-deep); }
+      .glow-wrap { display: none; }
+      .nav-links a:not(.nav-cta):not(.theme-toggle) { display: none; }
+      .hero { padding: 130px 20px 70px; } .section { padding: 72px 20px; }
+      .about-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .about-tags { justify-content: center; } .stats { grid-template-columns: repeat(2, 1fr); }
+      .jc-wordmark { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+    }
+    @media (max-width: 480px) { .problem-grid, .services-grid, .results-grid, .steps { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNPHW327"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div class="glow-wrap"><div class="glow-orb a"></div><div class="glow-orb b"></div></div>
+  <nav><div class="container">
+    <a href="/" class="nav-wordmark">jeffcheung<span class="ai">.ai</span></a>
+    <div class="nav-links">
+      <a href="#build">What I Build</a><a href="#process">How It Works</a><a href="/#about">About</a><a href="https://book.jeffcheung.ai/jeffcheung/free-assessment">Assessment</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 8.002-4.248Z"/></svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+      </button>
+      <a href="https://book.jeffcheung.ai/jeffcheung/free-assessment" class="nav-cta">Book a Call</a>
+    </div>
+  </div></nav>
+  <div class="page">
+    <section class="hero"><div class="container">
+      <div class="hero-badge"><span class="dot"></span> For lean teams without a dev department</div>
+      <div class="jc-wordmark"><span class="jc-wordmark__type">AI operations<span class="jc-wordmark__ai">.</span></span><span class="jc-wordmark__cursor"></span></div>
+      <p class="hero-subtitle">I build the secure connectors and AI tooling that let a small team ask plain-English questions of its own business data, without hiring a full-time developer.</p>
+      <a href="https://book.jeffcheung.ai/jeffcheung/free-assessment" class="hero-cta">Book a Free Assessment <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+      <p class="hero-sub">30 minutes. I'll tell you which of your reports and routines AI can safely take over.</p>
+    </div></section>
+    <section class="section problems"><div class="container">
+      <div class="sh"><div class="sh-tag">The Gap</div><h2>You have the data. You don't have the engineering.</h2><p>Most lean teams hit the same three walls.</p></div>
+      <div class="problem-grid">
+        <div class="problem-card"><h3>Data lives in too many places</h3><p>Orders, ad spend, payments and customer records sit in separate tools. A single weekly report takes hours of exporting and stitching.</p></div>
+        <div class="problem-card"><h3>Prompts alone can't reach your systems</h3><p>Pasting numbers into ChatGPT is not the same as a tool that is connected to the source, validated, and safe to trust.</p></div>
+        <div class="problem-card"><h3>A full-time hire is a big bet</h3><p>A senior engineer is a large fixed cost for work that arrives in bursts. Many teams just need the foundation built and kept healthy.</p></div>
+      </div>
+    </div></section>
+    <section class="section" id="build"><div class="container">
+      <div class="sh"><div class="sh-tag">What I Build</div><h2>Narrow, read-only first, then more as trust grows</h2><p>Each piece is scoped, tested against your own numbers, and handed over with documentation.</p></div>
+      <div class="services-grid">
+        <div class="service-card"><h3>Secure data connectors</h3><p>Read-only connections to the platforms you already use, with credentials kept on the server and separate read and write access.</p></div>
+        <div class="service-card"><h3>AI workspace tools</h3><p>Custom tools that let your team query that data from ChatGPT or Claude in plain English, with every figure checked against what you see in the source system.</p></div>
+        <div class="service-card"><h3>Reports and health checks</h3><p>Repeatable weekly reports, funnel and tracking checks, and exception alerts that flag what looks wrong before it costs you money.</p></div>
+      </div>
+    </div></section>
+    <section class="section process" id="process"><div class="container">
+      <div class="sh"><div class="sh-tag">How It Works</div><h2>Start small. Prove it. Then expand.</h2></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Discovery</h3><p>We confirm which systems, access and definitions matter, and what a correct number looks like for your business.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>First build</h3><p>A fixed-scope, read-only tool for one high-value report, validated against your source systems before anyone relies on it.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Expand and maintain</h3><p>New reports and automations are added in stages, and the connectors are kept working when the underlying platforms change.</p></div>
+      </div>
+    </div></section>
+    <section class="cta-section"><div class="container">
+      <h2>Not sure where to start?</h2>
+      <p>Book a free 30-minute assessment. I'll tell you where AI can safely save your team time, and where it can't.</p>
+      <a href="https://book.jeffcheung.ai/jeffcheung/free-assessment" class="hero-cta">Book a Free Assessment <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+      <p class="hero-sub">No pitch. No pressure. Just a straight conversation about your business.</p>
+    </div></section>
+    <footer><div class="container">&copy; 2026 Jeff Cheung. All rights reserved.</div></footer>
+  </div>
+  <script>
+    function toggleTheme(){const h=document.documentElement;const n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n);}
+    (function(){const s=localStorage.getItem('theme');if(s){document.documentElement.setAttribute('data-theme',s);}else if(window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light');}})();
+  </script>
+</body>
+</html>
